@@ -1,6 +1,6 @@
 /*
  * IOU Navigation — Refined Civic Warmth
- * Scroll-aware header: transparent over hero → solid white/90 backdrop-blur on scroll
+ * Scroll-aware header: solid white/95 on every page, Home included
  * Language toggle EN/NL in top-right utility area
  */
 import { useState, useEffect, useRef } from 'react';
@@ -25,7 +25,6 @@ export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { lang, setLang, t } = useLanguage();
   const [location] = useLocation();
-  const isHome = location === '/';
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -52,7 +51,7 @@ export default function Navigation() {
   }, [mobileOpen]);
 
   // Over the hero the header is transparent; with the mobile menu open it must be solid.
-  const overHero = isHome && !scrolled && !mobileOpen;
+  const overHero = false; // every page, Home included, uses the same solid light header
   const headerBg = overHero
     ? 'bg-transparent'
     : 'bg-white/95 backdrop-blur-md shadow-sm';
@@ -106,7 +105,7 @@ export default function Navigation() {
             {/* Right: Lang Toggle + CTA */}
             <div className="hidden xl:flex items-center gap-3">
               {/* Language Toggle */}
-              <div className={`flex items-center text-sm font-medium rounded-full border overflow-hidden ${isHome && !scrolled ? 'border-white/40' : 'border-[oklch(0.88_0.015_195)]'}`}>
+              <div className={`flex items-center text-sm font-medium rounded-full border overflow-hidden border-[oklch(0.88_0.015_195)]`}>
                 <button
                   onClick={() => setLang('nl')}
                   aria-pressed={lang === 'nl'}
