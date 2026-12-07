@@ -61,6 +61,9 @@ export default function YouthEnsembles() {
           <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
             {t('Grow together through music', 'Groei samen door muziek')}
           </h1>
+          <p className="text-sm font-light tracking-wide text-white/85 mb-4 first-letter:uppercase">
+            {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
+          </p>
           <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
             {t('Nederland in Harmonie (The Netherlands in Harmony) brings children together to play and sing in free local music groups. No audition or previous experience is needed. Children make friends, share music and belong to something bigger than themselves.', 'Bij Nederland in Harmonie spelen en zingen kinderen samen in gratis lokale muziekgroepen. Een auditie of eerdere ervaring is niet nodig. Kinderen maken vrienden, delen muziek en horen bij iets groters dan zichzelf.')}
           </p>

@@ -122,6 +122,9 @@ export default function Home() {
                 'Elk kind in Nederland verdient de kans om muziek te maken, niet alleen te horen. Het begint met een concert op uw school en gaat verder met een gratis lokaal ensemble, waar uw leerlingen spelen, zingen en erbij horen.'
               )}
             </p>
+            <p className="mt-6 text-sm font-light tracking-wide text-[#35504c] text-balance">
+              {t('Internationaal Orkest Utrecht, in partnership with local choirs', 'Internationaal Orkest Utrecht, in samenwerking met lokale koren')}
+            </p>
             <hr className="mt-12 border-0 border-t border-[oklch(0.88_0.015_195)]" />
           </div>
         </div>
