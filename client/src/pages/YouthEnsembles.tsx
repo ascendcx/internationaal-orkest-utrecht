@@ -3,7 +3,6 @@ import { useSEO } from '@/hooks/useSEO';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'wouter';
 import { CheckCircle, ArrowRight } from 'lucide-react';
-import { mediaUrl } from '@/lib/media';
 import { ENSEMBLES } from '@/lib/ensembles';
 import { useFormSubmit } from '@/hooks/useFormSubmit';
 import { Honeypot, FormError } from '@/components/FormParts';
@@ -56,21 +55,16 @@ export default function YouthEnsembles() {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-end pb-12 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={mediaUrl('images/iou-youth-ensemble.jpg')} alt={t('Youth ensemble', 'Jeugdensemble')} className="w-full h-full object-cover md:object-top" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.22_0.05_195)]/90 to-[oklch(0.22_0.05_195)]/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.22_0.05_195)]/60 via-transparent to-transparent" />
-        </div>
-        <div className="relative container">
+      <section className="bg-[oklch(0.22_0.05_195)] py-14 md:py-12 md:min-h-[340px] md:flex md:items-center">
+        <div className="container">
           <span className="section-rule" />
           <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
             {t('Grow together through music', 'Groei samen door muziek')}
           </h1>
-          <p className="text-white/85 text-lg max-w-xl leading-relaxed mb-4">
+          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
             {t('Nederland in Harmonie (The Netherlands in Harmony) brings children together to play and sing in free local music groups. No audition or previous experience is needed. Children make friends, share music and belong to something bigger than themselves.', 'Bij Nederland in Harmonie spelen en zingen kinderen samen in gratis lokale muziekgroepen. Een auditie of eerdere ervaring is niet nodig. Kinderen maken vrienden, delen muziek en horen bij iets groters dan zichzelf.')}
           </p>
-          <p className="text-white/85 text-lg max-w-xl leading-relaxed mb-8">
+          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-8">
             {t('We are preparing our first ensembles. Register your interest to hear about the options for your child\'s school and area.', 'We bereiden de eerste ensembles voor. Meld uw belangstelling om te horen wat er mogelijk is voor de school en omgeving van uw kind.')}
           </p>
           <a href="#register" onClick={goToForm} className="btn-gold">

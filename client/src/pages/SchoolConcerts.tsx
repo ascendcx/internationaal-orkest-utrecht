@@ -78,13 +78,8 @@ export default function SchoolConcerts() {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-end pb-8 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={mediaUrl('images/iou-school-concert.jpg')} alt={t('School concert', 'Schoolconcert')} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.22_0.05_195)]/90 to-[oklch(0.22_0.05_195)]/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.22_0.05_195)]/60 via-transparent to-transparent" />
-        </div>
-        <div className="relative container">
+      <section className="bg-[oklch(0.22_0.05_195)] py-14 md:py-12 md:min-h-[340px] md:flex md:items-center">
+        <div className="container">
           <span className="section-rule" />
           <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
             {t('Bring Music to Your School', 'Breng muziek naar uw school')}
@@ -92,19 +87,19 @@ export default function SchoolConcerts() {
           <p className="text-sm font-light tracking-wide text-white/85 mb-4 first-letter:uppercase">
             {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
           </p>
-          <p className="hidden md:block text-white/85 text-lg max-w-xl leading-relaxed mb-4">
+          <p className="hidden md:block text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
             {t(
               'Free, interactive concerts bring live orchestral music and singing to your school. Children hear the musicians perform, then try instruments or sing together.',
               'Gratis, interactieve concerten brengen orkestmuziek en zang naar uw school. Kinderen luisteren naar de musici en proberen daarna zelf instrumenten uit of zingen samen.'
             )}
           </p>
-          <p className="md:hidden text-white/85 text-lg max-w-xl leading-relaxed mb-4">
+          <p className="md:hidden text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
             {t(
               'Free school concerts where children hear live music, try instruments and sing together.',
               'Gratis schoolconcerten waarbij kinderen live muziek beleven, instrumenten uitproberen en samen zingen.'
             )}
           </p>
-          <p className="text-white/85 text-lg max-w-xl leading-relaxed font-medium mb-8">
+          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed font-medium mb-8">
             {t(
               'Free for every child. Made possible by donations, grants, and other funds.',
               'Gratis voor elk kind. Mogelijk gemaakt door donaties, bijdragen van fondsen en andere middelen.'

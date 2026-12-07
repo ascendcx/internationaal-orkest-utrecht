@@ -69,11 +69,13 @@ export default function Home() {
     <div className="min-h-screen">
       {/* Hero */}
       <section className="relative min-h-screen overflow-hidden max-md:flex max-md:flex-col max-md:justify-end max-md:min-h-[clamp(640px,calc(100svh-72px),760px)] max-md:bg-[oklch(0.22_0.05_195)]">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-[oklch(0.22_0.05_195)]">
           <img
-            src={mediaUrl('images/iou-hero.jpg')}
-            alt={t('Orchestra performing for children', 'Een orkest speelt voor kinderen')}
-            className="w-full h-full object-cover object-[20%_center] lg:object-center max-md:h-[68%] max-md:object-[14%_40%] max-md:[mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]"
+            src={mediaUrl('images/iou-violin-child.webp')}
+            alt={t('A young child tries a violin with a teacher', 'Een jong kind probeert een viool uit met een docent')}
+            width={1440}
+            height={959}
+            className="w-full h-full object-cover object-[55%_30%] lg:w-[66%] lg:object-[58%_30%] max-md:h-[68%] max-md:object-[58%_30%] max-md:[mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]"
           />
           {/* Header scrim: keeps the logo, logo and nav readable over bright parts of the photo */}
           <div className="absolute inset-x-0 top-0 h-[calc(4rem+40px)] xl:h-[calc(5rem+40px)] bg-gradient-to-b from-[oklch(0.22_0.05_195)]/75 to-transparent" aria-hidden="true" />
@@ -82,7 +84,7 @@ export default function Home() {
           {/* Phones: solid dark green at the bottom, fading out well below the faces */}
           <div className="absolute inset-x-0 bottom-0 h-[68%] md:hidden bg-gradient-to-t from-[oklch(0.22_0.05_195)] from-0% via-[oklch(0.22_0.05_195)]/90 via-40% to-transparent to-100%" aria-hidden="true" />
           {/* Desktop: transparent left fading to dark teal right, reaching strong opacity early so it stays consistent behind the text block */}
-          <div className="absolute inset-0 hidden lg:block bg-[linear-gradient(to_right,transparent_0%,transparent_50%,oklch(0.22_0.05_195/93%)_68%,oklch(0.22_0.05_195/96%)_100%)]" />
+          <div className="absolute inset-0 hidden lg:block bg-[linear-gradient(to_right,transparent_0%,transparent_34%,oklch(0.22_0.05_195)_52%,oklch(0.22_0.05_195)_100%)]" />
         </div>
         <div className="relative h-full min-h-screen flex items-end pb-24 max-md:h-auto max-md:min-h-0 max-md:pt-[104px] max-md:pb-7 lg:h-auto lg:min-h-0 lg:absolute lg:inset-0 lg:flex lg:items-end lg:pb-20 lg:pb-24">
           <div className="container max-md:px-6">

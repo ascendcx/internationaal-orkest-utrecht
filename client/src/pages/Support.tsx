@@ -2,7 +2,6 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useSEO } from '@/hooks/useSEO';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { mediaUrl } from '@/lib/media';
 import { ORG_LEGAL_NAME } from '@/lib/siteFlags';
 import { useFormSubmit } from '@/hooks/useFormSubmit';
 import { Honeypot, FormError } from '@/components/FormParts';
@@ -198,12 +197,8 @@ export default function Support() {
   return (
     <div className="min-h-screen pt-20">
       {/* 1 Hero */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={mediaUrl('images/iou-support.jpg')} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-[oklch(0.22_0.05_195)]/85" />
-        </div>
-        <div className="relative container text-center text-white">
+      <section className="bg-[oklch(0.22_0.05_195)] py-24">
+        <div className="container text-center text-white">
           <span className="section-rule mx-auto" />
           <h1 className="font-display text-4xl lg:text-5xl font-bold mb-4">
             {t('Be the Reason They Play', 'Geef kinderen de kans om muziek te maken')}

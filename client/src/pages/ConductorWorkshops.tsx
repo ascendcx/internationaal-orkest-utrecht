@@ -49,24 +49,19 @@ export default function ConductorWorkshops() {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-end pb-12 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={mediaUrl('images/iou-conductor.jpg')} alt={t('Conductor workshop', 'Dirigentenworkshop')} className="w-full h-full object-cover object-top md:object-[center_25%]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.22_0.05_195)]/90 to-[oklch(0.22_0.05_195)]/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.22_0.05_195)]/60 via-transparent to-transparent" />
-        </div>
-        <div className="relative container">
+      <section className="bg-[oklch(0.22_0.05_195)] py-14 md:py-12 md:min-h-[340px] md:flex md:items-center">
+        <div className="container">
           <span className="section-rule" />
           <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
             {t('Develop your conducting with a professional orchestra', 'Ontwikkel uw dirigeervaardigheden met een professioneel orkest')}
           </h1>
-          <p className="text-white/85 text-lg max-w-xl leading-relaxed mb-4">
+          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
             {t(
               'Work directly with Internationaal Orkest Utrecht under the guidance of Artistic Director and Chief Conductor Jennifer Diepman. Build practical experience on the podium, study scores and prepare rehearsals.',
               'Werk rechtstreeks met Internationaal Orkest Utrecht onder leiding van artistiek directeur en chef-dirigent Jennifer Diepman. Doe ervaring op voor het orkest, bestudeer partituren en bereid repetities voor.'
             )}
           </p>
-          <p className="text-white/85 text-lg max-w-xl leading-relaxed mb-8">
+          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-8">
             {t('Workshop dates and registration details are being planned.', 'De workshopdata en inschrijvingsinformatie worden nog voorbereid.')}
           </p>
           <div className="flex flex-wrap items-center gap-4">
