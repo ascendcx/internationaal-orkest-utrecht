@@ -14,7 +14,7 @@ import { ORG_LEGAL_NAME } from '@/lib/siteFlags';
 import { MusiciansTeaser } from '@/components/MeetTheMusicians';
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const revealRef = useScrollReveal();
   const fundedRef = useScrollReveal();
   const schoolsRef = useScrollReveal();
@@ -93,13 +93,16 @@ export default function Home() {
                 'Gratis concerten op uw school en gratis lokale ensembles waar kinderen spelen, zingen en erbij horen.'
               )}
             </p>
-            <div className="grid grid-cols-2 gap-3 max-[339px]:grid-cols-1">
-              <Link href="/school-concerts?type=concert#booking" className="inline-flex min-h-[52px] items-center justify-center rounded-md bg-[#d19a45] px-5 py-2 text-center text-base font-semibold leading-tight text-[#1d1a12] no-underline transition-colors hover:bg-[#c28d3b]">
+            {/* Container query: side by side only when both labels fit on one line (NL labels are longer, so they need more room) */}
+            <div className="@container">
+            <div className={`grid grid-cols-1 gap-3 ${lang === 'nl' ? '@[28rem]:grid-cols-2' : '@[20rem]:grid-cols-2'}`}>
+              <Link href="/school-concerts?type=concert#booking" className="inline-flex min-h-12 md:min-h-[52px] items-center justify-center whitespace-nowrap rounded-md bg-[#d19a45] px-[10px] md:px-5 py-2 text-center text-[15px] md:text-base font-semibold leading-tight text-[#1d1a12] no-underline transition-colors hover:bg-[#c28d3b]">
                 {t('Book a school concert', 'Boek een schoolconcert')}
               </Link>
-              <Link href="/school-concerts?type=concert-ensemble#booking" className="inline-flex min-h-[52px] items-center justify-center rounded-md border-2 border-[#12302d] bg-transparent px-5 py-2 text-center text-base font-semibold leading-tight text-[#12302d] no-underline transition-colors hover:bg-[#12302d]/5">
+              <Link href="/school-concerts?type=concert-ensemble#booking" className="inline-flex min-h-12 md:min-h-[52px] items-center justify-center whitespace-nowrap rounded-md border-2 border-[#12302d] bg-transparent px-[10px] md:px-5 py-2 text-center text-[15px] md:text-base font-semibold leading-tight text-[#12302d] no-underline transition-colors hover:bg-[#12302d]/5">
                 {t('Add a free ensemble', 'Voeg een gratis ensemble toe')}
               </Link>
+            </div>
             </div>
             <Link href="/locations" className="mt-5 inline-flex min-h-11 items-center text-sm lg:text-[15px] text-[#12302d] underline underline-offset-4 hover:text-[#12302d]/75">
               {t('Parent? Find a free ensemble near you', 'Ouder? Zoek een gratis ensemble bij u in de buurt')}
