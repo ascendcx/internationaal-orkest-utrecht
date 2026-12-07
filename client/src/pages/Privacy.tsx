@@ -1,6 +1,7 @@
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSEO } from '@/hooks/useSEO';
 import { useEffect } from 'react';
+import { ORG_LEGAL_NAME, KVK_NUMBER } from '@/lib/siteFlags';
 
 export default function Privacy() {
   const { t } = useLanguage();
@@ -50,7 +51,7 @@ export default function Privacy() {
           <div className="space-y-8 text-[oklch(0.42_0.01_60)] leading-relaxed">
             <div>
               <h2 className="font-display text-xl font-bold text-[oklch(0.22_0.01_60)] mb-3">{t('1. Who We Are', '1. Wie wij zijn')}</h2>
-              <p>{t('Stichting Internationaal Orkest Utrecht is a non-profit foundation registered at the Dutch Chamber of Commerce. We are responsible for the personal data you share with us through this website.', 'Stichting Internationaal Orkest Utrecht is een non-profitstichting geregistreerd bij de Kamer van Koophandel. Wij zijn verantwoordelijk voor de persoonsgegevens die u via deze website met ons deelt.')}</p>
+              <p>{t(`${ORG_LEGAL_NAME} (KvK ${KVK_NUMBER}) is a non-profit foundation registered at the Dutch Chamber of Commerce. We are responsible for the personal data you share with us through this website.`, `${ORG_LEGAL_NAME} (KvK ${KVK_NUMBER}) is een non-profitstichting geregistreerd bij de Kamer van Koophandel. Wij zijn verantwoordelijk voor de persoonsgegevens die u via deze website met ons deelt.`)}</p>
               <p className="mt-2">{t('Contact: info@internationaalorkest.nl', 'Contact: info@internationaalorkest.nl')}</p>
             </div>
             <div>

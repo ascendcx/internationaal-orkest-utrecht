@@ -5,6 +5,7 @@ import { CheckCircle, Mail, Instagram, Facebook, Linkedin, ArrowRight } from 'lu
 import { Link } from 'wouter';
 import { useFormSubmit } from '@/hooks/useFormSubmit';
 import { Honeypot, FormError } from '@/components/FormParts';
+import { ORG_LEGAL_NAME, KVK_NUMBER } from '@/lib/siteFlags';
 
 const INTEREST_KEYS = ['concert', 'concert-ensemble', 'parent', 'sponsor', 'workshops', 'other'] as const;
 
@@ -146,7 +147,8 @@ export default function Contact() {
               <div className="bg-[oklch(0.95_0.02_195)] rounded-xl p-6">
                 <h3 className="font-display font-bold text-[oklch(0.22_0.01_60)] mb-2">{t('Jennifer Diepman', 'Jennifer Diepman')}</h3>
                 <p className="text-sm text-[oklch(0.52_0.015_60)]">{t('Founder & Artistic Director', 'Oprichter & artistiek directeur')}</p>
-                <p className="text-sm text-[oklch(0.52_0.015_60)] mt-1">Stichting Internationaal Orkest Utrecht</p>
+                <p className="text-sm text-[oklch(0.52_0.015_60)] mt-1">{ORG_LEGAL_NAME}</p>
+                <p className="text-sm text-[oklch(0.52_0.015_60)]">{t(`KvK number: ${KVK_NUMBER}`, `KvK-nummer: ${KVK_NUMBER}`)}</p>
               </div>
             </div>
           </div>
