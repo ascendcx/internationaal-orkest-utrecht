@@ -185,11 +185,14 @@ export default function Home() {
       <section className="py-12 lg:py-14 bg-[oklch(0.95_0.02_195)]" ref={fundedRef}>
         <div className="container">
           <div className="fade-up max-w-3xl mx-auto text-center">
-            <p className="font-display text-2xl lg:text-3xl font-semibold text-[oklch(0.22_0.01_60)] leading-snug mb-5">
-              {t(
-                'Free for every child. Made possible by donations, grants, and other funds.',
-                'Gratis voor elk kind. Mogelijk gemaakt door donaties, bijdragen van fondsen en andere middelen.'
-              )}
+            <p className="font-display text-2xl lg:text-3xl font-semibold text-[oklch(0.22_0.01_60)] leading-snug mb-5 text-balance">
+              <span className="md:block">{t('Free for every child.', 'Gratis voor elk kind.')}</span>{' '}
+              <span className="md:block">
+                {t(
+                  'Made possible by donations, grants, and other funds.',
+                  'Mogelijk gemaakt door donaties, bijdragen van fondsen en andere middelen.'
+                )}
+              </span>
             </p>
             <Link href="/support" className="inline-flex items-center gap-2 text-sm font-semibold text-[oklch(0.38_0.09_195)] hover:underline">
               {t('See how you can help', 'Zie hoe u kunt helpen')}
