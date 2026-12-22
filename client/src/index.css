@@ -333,6 +333,23 @@
     box-shadow: 0 1px 4px oklch(0.22 0.01 60 / 40%);
     transition: transform 150ms ease-out, box-shadow 150ms ease-out;
   }
+  .iou-pin-label {
+    position: absolute;
+    top: 50%;
+    left: 32px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--foreground);
+    text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff;
+  }
+  .iou-pin-label-left .iou-pin-label {
+    left: auto;
+    right: 32px;
+  }
   .iou-pin-active .iou-pin-dot {
     background: var(--gold);
   }

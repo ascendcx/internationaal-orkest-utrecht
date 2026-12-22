@@ -27,10 +27,14 @@ type Props = {
 
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
-function pinIcon(active: boolean) {
+function pinIcon(pin: MapPin, labelLeft: boolean) {
+  const label = document.createElement('span');
+  label.className = 'iou-pin-label';
+  label.setAttribute('aria-hidden', 'true');
+  label.textContent = pin.name;
   return L.divIcon({
-    className: 'iou-pin' + (active ? ' iou-pin-active' : ''),
-    html: '<span class="iou-pin-dot"></span>',
+    className: 'iou-pin' + (pin.active ? ' iou-pin-active' : '') + (labelLeft ? ' iou-pin-label-left' : ''),
+    html: '<span class="iou-pin-dot"></span>' + label.outerHTML,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
   });
@@ -68,8 +72,12 @@ export default function EnsembleMap({ pins, selected, onSelect, label }: Props) 
     if (!map || !layer) return;
     layer.clearLayers();
     markersRef.current.clear();
+    // Cities in the eastern part of the map put their name on the left, so it is not cut off at the edge.
+    const lngs = pins.map((p) => p.lng);
+    const minLng = Math.min(...lngs);
+    const eastCut = minLng + 0.7 * (Math.max(...lngs) - minLng);
     pins.forEach((pin) => {
-      const marker = L.marker([pin.lat, pin.lng], { icon: pinIcon(pin.active), title: pin.label, alt: pin.label, keyboard: true }).addTo(layer);
+      const marker = L.marker([pin.lat, pin.lng], { icon: pinIcon(pin, pin.lng > eastCut), title: pin.label, alt: pin.label, keyboard: true }).addTo(layer);
       const el = marker.getElement();
       if (el) {
         // Hover and keyboard focus select the city. Enter and tap arrive as a click, which Leaflet also raises for Enter.
