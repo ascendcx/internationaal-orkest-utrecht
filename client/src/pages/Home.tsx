@@ -89,21 +89,13 @@ export default function Home() {
             </h1>
             <p className="text-base leading-normal md:text-[18px] lg:text-[21px] lg:leading-[1.5] text-[#35504c] mb-6 lg:mb-8 text-balance">
               {t(
-                'Free concerts in your school, and free local ensembles where children play, sing, and belong.',
-                'Gratis concerten op uw school en gratis lokale ensembles waar kinderen spelen, zingen en erbij horen.'
+                'Subsidised concerts and free local ensembles where children play, sing, and belong.',
+                'Concerten met steun van fondsen en gratis lokale ensembles waar kinderen spelen, zingen en erbij horen.'
               )}
             </p>
-            {/* Container query: side by side only when both labels fit on one line (NL labels are longer, so they need more room) */}
-            <div className="@container">
-            <div className={`grid grid-cols-1 gap-3 ${lang === 'nl' ? '@[28rem]:grid-cols-2' : '@[20rem]:grid-cols-2'}`}>
-              <Link href="/school-concerts?type=concert#booking" className="inline-flex min-h-12 md:min-h-[52px] items-center justify-center whitespace-nowrap rounded-md bg-[#d19a45] px-[10px] md:px-5 py-2 text-center text-[15px] md:text-base font-semibold leading-tight text-[#1d1a12] no-underline transition-colors hover:bg-[#c28d3b]">
-                {t('Book a school concert', 'Boek een schoolconcert')}
-              </Link>
-              <Link href="/school-concerts?type=concert-ensemble#booking" className="inline-flex min-h-12 md:min-h-[52px] items-center justify-center whitespace-nowrap rounded-md border-2 border-[#12302d] bg-transparent px-[10px] md:px-5 py-2 text-center text-[15px] md:text-base font-semibold leading-tight text-[#12302d] no-underline transition-colors hover:bg-[#12302d]/5">
-                {t('Add a free ensemble', 'Voeg een gratis ensemble toe')}
-              </Link>
-            </div>
-            </div>
+            <Link href="/school-concerts#booking" className="inline-flex min-h-12 md:min-h-[52px] items-center justify-center rounded-md bg-[#d19a45] px-5 py-2 text-center text-[15px] md:text-base font-semibold leading-tight text-[#1d1a12] no-underline transition-colors hover:bg-[#c28d3b]">
+              {t('Enquire about a school concert or ensemble', 'Vraag naar een schoolconcert of ensemble')}
+            </Link>
             <Link href="/locations" className="mt-5 inline-flex min-h-11 items-center text-sm lg:text-[15px] text-[#12302d] underline underline-offset-4 hover:text-[#12302d]/75">
               {t('Parent? Find a free ensemble near you', 'Ouder? Zoek een gratis ensemble bij u in de buurt')}
             </Link>
@@ -118,8 +110,8 @@ export default function Home() {
             <span className="section-rule" />
             <p className="font-display text-[1.375rem] sm:text-2xl lg:text-[1.875rem] leading-[1.4] text-[oklch(0.22_0.01_60)]">
               {t(
-                'Every child in the Netherlands deserves a chance to make music, not just hear it. It starts with a concert in your school and continues with a free local ensemble, where your students play, sing, and belong.',
-                'Elk kind in Nederland verdient de kans om muziek te maken, niet alleen te horen. Het begint met een concert op uw school en gaat verder met een gratis lokaal ensemble, waar uw leerlingen spelen, zingen en erbij horen.'
+                'Every child in the Netherlands deserves a chance to make music, not just hear it. It starts with a concert in your school and continues with free ensembles, where your students play, sing, and belong.',
+                'Elk kind in Nederland verdient de kans om muziek te maken, niet alleen te horen. Het begint met een concert op uw school en gaat verder met gratis ensembles, waar uw leerlingen spelen, zingen en erbij horen.'
               )}
             </p>
             <p className="mt-6 text-sm font-light tracking-wide text-[#35504c] text-balance">
@@ -216,9 +208,6 @@ export default function Home() {
             <h2 className="font-display text-3xl lg:text-4xl font-bold text-[oklch(0.22_0.01_60)] mb-4">
               {t('Bring the Concert to Your School', 'Breng het concert naar uw school')}
             </h2>
-            <p className="text-[oklch(0.42_0.01_60)] leading-relaxed">
-              {t('Choose what fits your school. Both options are free.', 'Kies wat bij uw school past. Beide opties zijn gratis.')}
-            </p>
           </div>
           <div className="fade-up grid grid-cols-1 md:grid-cols-2" style={{ transitionDelay: '80ms' }}>
             <div className="flex flex-col items-start pb-10 md:pb-0 md:pr-10 lg:pr-16">
@@ -227,12 +216,12 @@ export default function Home() {
               </h3>
               <p className="text-[oklch(0.42_0.01_60)] leading-relaxed mb-5">
                 {t(
-                  'A free concert for your students. A good fit if your school already has a music programme, such as MuziekRoute.',
-                  'Een gratis concert voor uw leerlingen. Een goede keuze als uw school al een muziekprogramma heeft, zoals MuziekRoute.'
+                  'A free concert for your students. A good fit if your school already has a music programme.',
+                  'Een gratis concert voor uw leerlingen. Een goede keuze als uw school al een muziekprogramma heeft.'
                 )}
               </p>
               <Link href="/contact?interest=concert" className="btn-primary mt-auto">
-                {t('Ask about a school concert', 'Vraag een schoolconcert aan')}
+                {t('Enquire about a concert', 'Vraag naar een concert')}
               </Link>
             </div>
             <div className="flex flex-col items-start border-t border-[oklch(0.88_0.015_195)] pt-10 md:border-t-0 md:border-l md:pt-0 md:pl-10 lg:pl-16">
@@ -241,8 +230,8 @@ export default function Home() {
               </h3>
               <p className="text-[oklch(0.42_0.01_60)] leading-relaxed mb-5">
                 {t(
-                  'A free concert, followed by working with IOU to set up a local Nederland in Harmonie (The Netherlands in Harmony) ensemble where your students can keep playing or singing.',
-                  'Een gratis concert, gevolgd door samenwerking met IOU om een lokaal ensemble van Nederland in Harmonie (The Netherlands in Harmony) op te zetten, waar uw leerlingen kunnen blijven spelen of zingen.'
+                  'A free concert, followed by working with IOU to set up a local Nederland in Harmonie (The Netherlands in Harmony) ensemble where your students can keep playing and singing.',
+                  'Een gratis concert, gevolgd door samenwerking met IOU om een lokaal ensemble van Nederland in Harmonie (The Netherlands in Harmony) op te zetten, waar uw leerlingen kunnen blijven spelen en zingen.'
                 )}
               </p>
               <Link href="/contact?interest=concert-ensemble" className="btn-primary mt-auto">
@@ -325,8 +314,8 @@ export default function Home() {
           </h2>
           <p className="text-white/80 max-w-xl mx-auto mb-8 leading-relaxed">
             {t(
-              'Donations fund our free programme. Your gift helps bring free school concerts and youth ensembles to more children, so they can hear live music, try an instrument or sing, and keep making music together. That is only possible because of people like you.',
-              'Donaties financieren ons gratis programma. Uw gift helpt gratis schoolconcerten en jeugdensembles naar meer kinderen te brengen, zodat zij live muziek horen, een instrument proberen of zingen en samen muziek blijven maken. Dat is alleen mogelijk dankzij mensen als u.'
+              'Donations fund our free programme. Your gifts and donations help bring concerts and youth ensembles to more children, so they can hear live music, try an instrument or sing, and keep making music together. That is only possible because of people like you.',
+              'Donaties financieren ons gratis programma. Uw giften en donaties helpen concerten en jeugdensembles naar meer kinderen te brengen, zodat zij live muziek horen, een instrument proberen of zingen en samen muziek blijven maken. Dat is alleen mogelijk dankzij mensen als u.'
             )}
           </p>
           <Link href="/support" className="btn-gold">
