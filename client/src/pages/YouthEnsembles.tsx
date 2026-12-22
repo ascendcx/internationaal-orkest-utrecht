@@ -92,7 +92,7 @@ export default function YouthEnsembles() {
                 {t('Free to take part', 'Gratis meedoen')}
               </h3>
               <p className="text-[oklch(0.42_0.01_60)] leading-relaxed text-base">
-                {t('Free for every child. Made possible by donations, grants, and other funds. Sessions and use of instruments are free.', 'Gratis voor elk kind. Mogelijk gemaakt door donaties, bijdragen van fondsen en andere middelen. Sessies en het gebruik van instrumenten zijn gratis.')}
+                {t('Music made free for every child by the generous donations, grants, and funds received by our sponsors.', 'Muziek, gratis voor elk kind, dankzij de gulle donaties, bijdragen van fondsen en middelen van onze sponsoren.')}
               </p>
             </div>
             <div className="hidden lg:block bg-[oklch(0.88_0.015_195)]" />
@@ -154,10 +154,10 @@ export default function YouthEnsembles() {
             <div className="border-t border-[oklch(0.88_0.015_195)]" />
           </div>
           <p className="text-base text-[oklch(0.42_0.01_60)] leading-relaxed max-w-2xl mt-8">
-            {t('At this stage, the ensemble programme starts through a school concert. Register your interest so we can discuss the options for your child\'s school and area.', 'In deze fase begint het ensembleprogramma met een schoolconcert. Meld uw belangstelling, zodat we kunnen bespreken wat er mogelijk is voor de school en omgeving van uw kind.')}
+            {t('The ensemble programme first starts through a school concert. Register your interest so we can discuss the options for your child\'s school and area.', 'Het ensembleprogramma begint eerst met een schoolconcert. Meld uw belangstelling, zodat we kunnen bespreken wat er mogelijk is voor de school en omgeving van uw kind.')}
           </p>
           <p className="text-base text-[oklch(0.42_0.01_60)] leading-relaxed max-w-2xl mt-4">
-            {t('Choirs, symphonic bands, marching bands, percussion ensembles, and orchestras.', 'Koren, harmonieorkesten, fanfares, slagwerkensembles en orkesten.')}{' '}
+            {t('Symphonic orchestras, choirs, bands, and percussion ensembles.', 'Symfonieorkesten, koren, bands en slagwerkensembles.')}{' '}
             {t('The options for each area will be confirmed before an ensemble starts.', 'Wat er in elk gebied mogelijk is, wordt bevestigd voordat een ensemble begint.')}
           </p>
           <div className="mt-10 max-w-2xl border-t border-[oklch(0.88_0.015_195)] pt-8">
@@ -197,7 +197,6 @@ export default function YouthEnsembles() {
               t('We aim for regular sessions, with several hours of activity each week.', 'Wij streven naar regelmatige sessies, met meerdere uren activiteit per week.'),
               t('Sessions are immersive and joyful. As the group grows, children inspire each other.', 'De sessies zijn meeslepend en vreugdevol. Naarmate de groep groeit, inspireren kinderen elkaar.'),
               t('Children perform regularly.', 'Kinderen treden regelmatig op.'),
-              t('Parents and caregivers meet other families.', 'Ouders en verzorgers ontmoeten andere gezinnen.'),
             ].map((point, i) => (
               <li key={i} className="py-4 border-t border-[oklch(0.88_0.015_195)] text-base text-[oklch(0.35_0.01_60)] leading-relaxed">
                 {point}
