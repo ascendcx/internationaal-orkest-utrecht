@@ -137,10 +137,12 @@ export default function Locations() {
             <div aria-live="polite" className="border-t-2 border-teal pt-5">
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3">
                 <h2 className="font-display text-3xl font-bold text-foreground">{current.name}</h2>
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
-                  <span aria-hidden="true" className={`inline-block size-2.5 rounded-full ${dotClass(current)}`} />
-                  {statusWord(current)}
-                </span>
+                {current.status === 'active' && (
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <span aria-hidden="true" className={`inline-block size-2.5 rounded-full ${dotClass(current)}`} />
+                    {statusWord(current)}
+                  </span>
+                )}
               </div>
               <p className="text-base text-[oklch(0.42_0.01_60)] leading-relaxed mb-4">{cityText(current)}</p>
               <p className="mb-5">
@@ -154,16 +156,14 @@ export default function Locations() {
                   'Elk ensemble is geworteld in de eigen gemeenschap: na schooltijd, dichtbij huis, met lokale gezinnen, scholen en bedrijven.'
                 )}
               </p>
-              <ul className="space-y-2 text-sm text-[oklch(0.42_0.01_60)]">
-                <li className="flex items-center gap-2.5">
-                  <span aria-hidden="true" className="inline-block size-2.5 rounded-full bg-teal shrink-0" />
-                  {t('Emerging: we are building this ensemble.', 'In opbouw: wij bouwen dit ensemble op.')}
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <span aria-hidden="true" className="inline-block size-2.5 rounded-full bg-gold shrink-0" />
-                  {t('Active: this ensemble is meeting after school.', 'Actief: dit ensemble komt na schooltijd bij elkaar.')}
-                </li>
-              </ul>
+              {ENSEMBLES.some((e) => e.status === 'active') && (
+                <ul className="space-y-2 text-sm text-[oklch(0.42_0.01_60)]">
+                  <li className="flex items-center gap-2.5">
+                    <span aria-hidden="true" className="inline-block size-2.5 rounded-full bg-gold shrink-0" />
+                    {t('Active: this ensemble is meeting after school.', 'Actief: dit ensemble komt na schooltijd bij elkaar.')}
+                  </li>
+                </ul>
+              )}
             </div>
           </div>
         </div>
@@ -188,10 +188,12 @@ export default function Locations() {
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-[521px]:flex-nowrap">
                   <h3 className={`font-display text-[28px] leading-tight font-bold ${e.name === current.name ? 'text-teal' : 'text-foreground'}`}>{e.name}</h3>
                   <span aria-hidden="true" className="hidden min-[521px]:block h-0 flex-1 border-b-2 border-dotted border-border" />
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground whitespace-nowrap">
-                    <span aria-hidden="true" className={`inline-block size-2.5 rounded-full ${dotClass(e)}`} />
-                    {statusWord(e)}
-                  </span>
+                  {e.status === 'active' && (
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground whitespace-nowrap">
+                      <span aria-hidden="true" className={`inline-block size-2.5 rounded-full ${dotClass(e)}`} />
+                      {statusWord(e)}
+                    </span>
+                  )}
                   <Link href={registerHref(e)} className={`${linkClass} text-sm whitespace-nowrap max-[520px]:basis-full min-[521px]:ml-3`}>
                     {t('Register interest', 'Meld uw interesse')}
                     <span className="sr-only">{t(` in ${e.name}`, ` in ${e.name}`)}</span>
