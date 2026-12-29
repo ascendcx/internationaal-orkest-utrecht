@@ -66,39 +66,47 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen">
-      {/* Hero: photo on the left, warm light text panel on the right (stacked on phones) */}
-      <section className="flex flex-col md:flex-row pt-[72px] xl:pt-20 md:h-[clamp(640px,720px,calc(100svh-80px))] box-content bg-[#f7f4ec]">
-        <div className="h-[380px] w-full md:h-auto md:w-[46%] md:shrink-0 overflow-hidden bg-[#12302d]">
+    <div className="min-h-screen pt-[72px] xl:pt-20">
+      {/* Hero: same treatment as School Concerts and Youth Ensembles, with the photo on the left.
+          It fades into the green: downwards on phones and tablets, towards the text from lg up. */}
+      <section className="relative overflow-hidden bg-[oklch(0.22_0.05_195)] lg:flex lg:min-h-[680px] lg:items-center">
+        <div className="relative h-[400px] overflow-hidden sm:h-[480px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[60%] lg:max-w-[1000px]">
           <img
             src={mediaUrl('images/iou-violin-child.webp')}
             alt={t('A young child tries a violin with a teacher', 'Een jong kind probeert een viool uit met een docent')}
             width={1440}
             height={959}
-            className="w-full h-full object-cover object-[78%_8%] md:object-[57%_8%] lg:object-[67%_8%] xl:object-[79%_8%]"
+            fetchPriority="high"
+            className="absolute left-[-63%] top-0 h-full w-[190%] max-w-none object-cover object-[50%_25%] sm:left-[-30%] sm:w-[130%] lg:left-[-52%] lg:w-[166%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 -bottom-px h-1/2 bg-[linear-gradient(to_bottom,oklch(0.22_0.05_195/0),oklch(0.22_0.05_195/0.75)_62%,oklch(0.22_0.05_195))] lg:inset-y-0 lg:left-0 lg:-right-px lg:h-auto lg:bg-[linear-gradient(to_left,oklch(0.22_0.05_195),oklch(0.22_0.05_195/0.92)_8%,oklch(0.22_0.05_195/0.62)_20%,oklch(0.22_0.05_195/0.22)_34%,oklch(0.22_0.05_195/0)_46%)]"
           />
         </div>
-        <div className="flex flex-1 items-center bg-[#f7f4ec] px-6 pt-7 pb-8 md:p-8 lg:p-16">
-          <div className="w-full max-w-[34rem]">
-            <span className="mb-5 block h-0.5 w-12 bg-[#2f8f83]" />
-            <h1 className="font-display text-[34px] leading-[1.1] md:text-[40px] lg:text-[54px] font-bold text-[#12302d] mb-4 lg:mb-5 text-balance">
+        <div className="relative -mt-6 px-4 pb-14 sm:px-6 lg:mt-0 lg:w-full lg:py-16 lg:pl-[58%] lg:pr-8">
+          <div className="max-w-xl lg:max-w-[34rem]">
+            <span aria-hidden="true" className="mb-5 block h-0.5 w-12 bg-[#d19a45]" />
+            <h1 className="font-display text-4xl lg:text-5xl xl:text-[56px] font-bold leading-[1.08] text-white mb-4 lg:mb-5 text-balance">
               {t(
                 'Children United Through Music',
                 'Kinderen Verenigd door Muziek'
               )}
             </h1>
-            <p className="text-base leading-normal md:text-[18px] lg:text-[21px] lg:leading-[1.5] text-[#35504c] mb-6 lg:mb-8 text-balance">
+            <p className="text-lg leading-normal lg:text-[21px] text-white/90 mb-7 lg:mb-8 text-balance">
               {t(
                 'Subsidised concerts and free local ensembles where children play, sing, and belong.',
                 'Concerten met steun van fondsen en gratis lokale ensembles waar kinderen spelen, zingen en erbij horen.'
               )}
             </p>
-            <Link href="/school-concerts#booking" className="inline-flex min-h-12 md:min-h-[52px] items-center justify-center rounded-md bg-[#d19a45] px-5 py-2 text-center text-[15px] md:text-base font-semibold leading-tight text-[#1d1a12] no-underline transition-colors hover:bg-[#c28d3b]">
-              {t('Enquire about a school concert or ensemble', 'Vraag naar een schoolconcert of ensemble')}
-            </Link>
-            <Link href="/locations" className="mt-5 inline-flex min-h-11 items-center text-sm lg:text-[15px] text-[#12302d] underline underline-offset-4 hover:text-[#12302d]/75">
-              {t('Parent? Find a free ensemble near you', 'Ouder? Zoek een gratis ensemble bij u in de buurt')}
-            </Link>
+            <div className="flex flex-col items-start">
+              <Link href="/school-concerts#booking" className="btn-gold text-center">
+                {t('Enquire about a school concert or ensemble', 'Vraag naar een schoolconcert of ensemble')}
+              </Link>
+              <Link href="/locations" className="mt-4 inline-flex min-h-11 items-center text-[15px] text-white underline underline-offset-4 hover:text-white/80">
+                {t('Parent? Find a free ensemble near you', 'Ouder? Zoek een gratis ensemble bij u in de buurt')}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
