@@ -80,18 +80,18 @@ export default function SchoolConcerts() {
       {/* Hero */}
       {/* Same treatment as Youth Ensembles: the photo runs to the hero's edges and fades into the green. */}
       <section className="relative overflow-hidden bg-[oklch(0.22_0.05_195)] lg:flex lg:min-h-[660px] lg:items-center">
-        <div className="relative h-[400px] overflow-hidden sm:h-[480px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%] lg:max-w-[1200px]">
+        <div className="relative h-[400px] overflow-hidden sm:h-[480px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%] lg:max-w-[985px]">
           <img
             src={mediaUrl('images/iou-bass-player.webp')}
             alt={t('A double bass player stands beside his instrument in a hall with tall windows.', 'Een contrabassist staat naast zijn instrument in een zaal met hoge ramen.')}
             width={1333}
             height={2000}
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_10%] lg:object-[50%_4%]"
+            className="absolute left-[-5%] top-0 h-full w-[128%] max-w-none object-cover object-[50%_7%] sm:left-0 sm:w-full lg:w-[127%] lg:object-[50%_4%]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 -bottom-px h-1/2 bg-[linear-gradient(to_bottom,oklch(0.22_0.05_195/0),oklch(0.22_0.05_195/0.75)_60%,oklch(0.22_0.05_195))] lg:inset-y-0 lg:-left-px lg:right-0 lg:h-auto lg:bg-[linear-gradient(to_right,oklch(0.22_0.05_195),oklch(0.22_0.05_195/0.8)_9%,oklch(0.22_0.05_195/0.3)_18%,oklch(0.22_0.05_195/0)_27%)]"
+            className="absolute inset-x-0 -bottom-px h-1/2 bg-[linear-gradient(to_bottom,oklch(0.22_0.05_195/0),oklch(0.22_0.05_195/0.75)_60%,oklch(0.22_0.05_195))] lg:inset-y-0 lg:-left-px lg:right-0 lg:h-auto lg:bg-[linear-gradient(to_right,oklch(0.22_0.05_195),oklch(0.22_0.05_195/0.8)_10%,oklch(0.22_0.05_195/0.3)_20%,oklch(0.22_0.05_195/0)_31%)]"
           />
         </div>
         <div className="container relative -mt-6 pb-14 lg:mt-0 lg:py-16">
