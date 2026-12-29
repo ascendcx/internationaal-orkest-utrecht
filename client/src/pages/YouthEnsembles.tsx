@@ -54,38 +54,39 @@ export default function YouthEnsembles() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => submit(e, { ...form });
 
   return (
-    <div className="min-h-screen pt-20">
+    <div className="min-h-screen pt-[72px] xl:pt-20">
       {/* Hero */}
-      <section className="bg-[oklch(0.22_0.05_195)] py-14 md:py-12 md:min-h-[340px] md:flex md:items-center">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 lg:gap-14 items-center">
-            <div>
-              <span className="section-rule" />
-              <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
-                {t('Grow together through music', 'Groei samen door muziek')}
-              </h1>
-              <p className="text-sm font-light tracking-wide text-white/85 mb-4 first-letter:uppercase">
-                {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
-              </p>
-              <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
-                {t('Nederland in Harmonie (The Netherlands in Harmony) brings children together to play and sing in free local music groups. No audition or previous experience is needed. Children make friends, share music and belong to something bigger than themselves.', 'Bij Nederland in Harmonie spelen en zingen kinderen samen in gratis lokale muziekgroepen. Een auditie of eerdere ervaring is niet nodig. Kinderen maken vrienden, delen muziek en horen bij iets groters dan zichzelf.')}
-              </p>
-              <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-8">
-                {t('We are preparing our first ensembles. Register your interest to hear about the options for your child\'s school and area.', 'We bereiden de eerste ensembles voor. Meld uw belangstelling om te horen wat er mogelijk is voor de school en omgeving van uw kind.')}
-              </p>
-              <a href="#register" onClick={goToForm} className="btn-gold">
-                {t('Register your interest', 'Meld uw belangstelling')}
-              </a>
-            </div>
-            <img
-              src={mediaUrl('images/iou-harp-player.webp')}
-              alt={t('A young harpist smiles as she plays in a bright hall.', 'Een jonge harpiste lacht terwijl ze speelt in een lichte zaal.')}
-              width={1752}
-              height={2000}
-              loading="lazy"
-              style={{ objectPosition: '72% 38%' }}
-              className="rounded-xl w-full object-cover aspect-[4/3] lg:aspect-[4/5] max-h-[520px]"
-            />
+      {/* The photo runs to the hero's edges and fades into the green: downwards on phones, towards the text from lg up. */}
+      <section className="relative overflow-hidden bg-[oklch(0.22_0.05_195)] lg:flex lg:min-h-[660px] lg:items-center">
+        <div className="relative h-[400px] overflow-hidden sm:h-[480px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] lg:max-w-[1320px]">
+          <img
+            src={mediaUrl('images/iou-harp-player.webp')}
+            alt={t('A young harpist smiles as she plays in a bright hall.', 'Een jonge harpiste lacht terwijl ze speelt in een lichte zaal.')}
+            width={1752}
+            height={2000}
+            fetchPriority="high"
+            className="absolute right-0 top-0 h-full w-[125%] max-w-none object-cover object-[50%_26%] sm:w-full lg:object-[50%_30%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 -bottom-px h-1/2 bg-[linear-gradient(to_bottom,oklch(0.22_0.05_195/0),oklch(0.22_0.05_195/0.75)_60%,oklch(0.22_0.05_195))] lg:inset-y-0 lg:-left-px lg:right-0 lg:h-auto lg:bg-[linear-gradient(to_right,oklch(0.22_0.05_195)_10%,oklch(0.22_0.05_195/0.72)_22%,oklch(0.22_0.05_195/0.2)_34%,oklch(0.22_0.05_195/0)_46%)]"
+          />
+        </div>
+        <div className="container relative -mt-6 pb-14 lg:mt-0 lg:py-16">
+          <div className="max-w-xl lg:max-w-[440px] xl:max-w-[560px]">
+            <span aria-hidden="true" className="mb-5 block h-0.5 w-12 bg-[#d19a45]" />
+            <h1 className="font-display text-4xl lg:text-5xl xl:text-[56px] font-bold leading-[1.08] text-white text-balance mb-4">
+              {t('Grow together through music', 'Groei samen door muziek')}
+            </h1>
+            <p className="text-[15px] text-white/85 mb-4 first-letter:uppercase">
+              {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
+            </p>
+            <p className="text-white/90 text-lg leading-relaxed mb-8">
+              {t('Nederland in Harmonie (The Netherlands in Harmony) brings children together to play and sing in free local music groups. No audition or previous experience is needed. Children make friends, share music and belong to something bigger than themselves.', 'Bij Nederland in Harmonie spelen en zingen kinderen samen in gratis lokale muziekgroepen. Een auditie of eerdere ervaring is niet nodig. Kinderen maken vrienden, delen muziek en horen bij iets groters dan zichzelf.')}
+            </p>
+            <a href="#register" onClick={goToForm} className="btn-gold">
+              {t('Register your interest', 'Meld uw belangstelling')}
+            </a>
           </div>
         </div>
       </section>
@@ -272,7 +273,7 @@ export default function YouthEnsembles() {
             {t('Register your interest', 'Meld uw belangstelling')}
           </h2>
           <p className="text-[oklch(0.42_0.01_60)] leading-relaxed mb-8">
-            {t('Tell us about your child and what they would like to try. This is an expression of interest, not a confirmed place. We will contact you when there is news about an ensemble for your child\'s school or area. Registering does not commit you to join.', 'Vertel ons over uw kind en wat het graag wil proberen. U meldt hiermee uw belangstelling; dit is nog geen bevestigde plek. We nemen contact met u op zodra er nieuws is over een ensemble voor de school of omgeving van uw kind. Uw aanmelding verplicht u tot niets.')}
+            {t('We are preparing our first ensembles. Tell us about your child and what they would like to try. This is an expression of interest, not a confirmed place. We will contact you when there is news about an ensemble for your child\'s school or area. Registering does not commit you to join.', 'We bereiden de eerste ensembles voor. Vertel ons over uw kind en wat het graag wil proberen. U meldt hiermee uw belangstelling; dit is nog geen bevestigde plek. We nemen contact met u op zodra er nieuws is over een ensemble voor de school of omgeving van uw kind. Uw aanmelding verplicht u tot niets.')}
           </p>
           {submitted ? (
             <div role="status" className="bg-white rounded-xl p-8 text-center border border-[oklch(0.88_0.015_195)]">
