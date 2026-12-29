@@ -76,38 +76,55 @@ export default function SchoolConcerts() {
   ];
 
   return (
-    <div className="min-h-screen pt-20">
+    <div className="min-h-screen pt-[72px] xl:pt-20">
       {/* Hero */}
-      <section className="bg-[oklch(0.22_0.05_195)] py-14 md:py-12 md:min-h-[340px] md:flex md:items-center">
-        <div className="container">
-          <span className="section-rule" />
-          <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
-            {t('Bring Music to Your School', 'Breng muziek naar uw school')}
-          </h1>
-          <p className="text-sm font-light tracking-wide text-white/85 mb-4 first-letter:uppercase">
-            {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
-          </p>
-          <p className="hidden md:block text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
-            {t(
-              'Free, interactive concerts bring live orchestral music and singing to your school. Children hear the musicians perform, then try instruments or sing together.',
-              'Gratis, interactieve concerten brengen orkestmuziek en zang naar uw school. Kinderen luisteren naar de musici en proberen daarna zelf instrumenten uit of zingen samen.'
-            )}
-          </p>
-          <p className="md:hidden text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
-            {t(
-              'Free school concerts where children hear live music, try instruments and sing together.',
-              'Gratis schoolconcerten waarbij kinderen live muziek beleven, instrumenten uitproberen en samen zingen.'
-            )}
-          </p>
-          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed font-medium mb-8">
-            {t(
-              'Free for every child. Made possible by donations, grants, and other funds.',
-              'Gratis voor elk kind. Mogelijk gemaakt door donaties, bijdragen van fondsen en andere middelen.'
-            )}
-          </p>
-          <a href="#booking" className="btn-gold">
-            {t('Ask about a school concert', 'Vraag een schoolconcert aan')}
-          </a>
+      {/* Same treatment as Youth Ensembles: the photo runs to the hero's edges and fades into the green. */}
+      <section className="relative overflow-hidden bg-[oklch(0.22_0.05_195)] lg:flex lg:min-h-[660px] lg:items-center">
+        <div className="relative h-[400px] overflow-hidden sm:h-[480px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%] lg:max-w-[1200px]">
+          <img
+            src={mediaUrl('images/iou-bass-player.webp')}
+            alt={t('A double bass player stands beside his instrument in a hall with tall windows.', 'Een contrabassist staat naast zijn instrument in een zaal met hoge ramen.')}
+            width={1333}
+            height={2000}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_10%] lg:object-[50%_4%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 -bottom-px h-1/2 bg-[linear-gradient(to_bottom,oklch(0.22_0.05_195/0),oklch(0.22_0.05_195/0.75)_60%,oklch(0.22_0.05_195))] lg:inset-y-0 lg:-left-px lg:right-0 lg:h-auto lg:bg-[linear-gradient(to_right,oklch(0.22_0.05_195),oklch(0.22_0.05_195/0.8)_9%,oklch(0.22_0.05_195/0.3)_18%,oklch(0.22_0.05_195/0)_27%)]"
+          />
+        </div>
+        <div className="container relative -mt-6 pb-14 lg:mt-0 lg:py-16">
+          <div className="max-w-xl lg:max-w-[420px] xl:max-w-[540px]">
+            <span aria-hidden="true" className="mb-5 block h-0.5 w-12 bg-[#d19a45]" />
+            <h1 className="font-display text-4xl lg:text-5xl xl:text-[56px] font-bold leading-[1.08] text-white text-balance mb-4">
+              {t('Bring Music to Your School', 'Breng muziek naar uw school')}
+            </h1>
+            <p className="text-[15px] text-white/85 mb-4 first-letter:uppercase">
+              {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
+            </p>
+            <p className="hidden md:block text-white/90 text-lg leading-relaxed mb-4">
+              {t(
+                'Subsidised, interactive concerts bring live orchestral music and singing to your school. Children hear the musicians perform, then try instruments or sing together.',
+                'Interactieve concerten, met steun van fondsen, brengen orkestmuziek en zang naar uw school. Kinderen luisteren naar de musici en proberen daarna zelf instrumenten uit of zingen samen.'
+              )}
+            </p>
+            <p className="md:hidden text-white/90 text-lg leading-relaxed mb-4">
+              {t(
+                'Subsidised school concerts where children hear live music, try instruments and sing together.',
+                'Schoolconcerten met steun van fondsen, waarbij kinderen live muziek beleven, instrumenten uitproberen en samen zingen.'
+              )}
+            </p>
+            <p className="text-white/90 text-lg leading-relaxed font-medium mb-8">
+              {t(
+                'Free for every child. Made possible by donations, grants, and other funds.',
+                'Gratis voor elk kind. Mogelijk gemaakt door donaties, bijdragen van fondsen en andere middelen.'
+              )}
+            </p>
+            <a href="#booking" className="btn-gold">
+              {t('Ask about a school concert', 'Vraag een schoolconcert aan')}
+            </a>
+          </div>
         </div>
       </section>
 

@@ -210,25 +210,12 @@ export default function About() {
 
       {/* Welcome message, written by Jen */}
       <section className="py-16 bg-[oklch(0.95_0.02_195)]">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 lg:gap-16 items-center">
-            <div className="max-w-3xl">
-              <span className="section-rule" />
-              <h2 className="text-sm font-semibold uppercase tracking-widest text-[oklch(0.52_0.09_195)] mb-4">
-                {t('A welcome to every child', 'Een welkom voor elk kind')}
-              </h2>
-              <p className="text-lg text-[oklch(0.22_0.01_60)] leading-relaxed">{t(WELCOME_MESSAGE.en, WELCOME_MESSAGE.nl)}</p>
-            </div>
-            <img
-              src={mediaUrl('images/iou-bass-player.webp')}
-              alt={t('A double bass player stands beside his instrument in a hall with tall windows.', 'Een contrabassist staat naast zijn instrument in een zaal met hoge ramen.')}
-              width={1333}
-              height={2000}
-              loading="lazy"
-              style={{ objectPosition: '40% 30%' }}
-              className="rounded-xl shadow-lg w-full object-cover aspect-[3/4] max-w-sm mx-auto lg:mx-0 lg:justify-self-end"
-            />
-          </div>
+        <div className="container max-w-3xl">
+          <span className="section-rule" />
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-[oklch(0.52_0.09_195)] mb-4">
+            {t('A welcome to every child', 'Een welkom voor elk kind')}
+          </h2>
+          <p className="text-lg text-[oklch(0.22_0.01_60)] leading-relaxed">{t(WELCOME_MESSAGE.en, WELCOME_MESSAGE.nl)}</p>
         </div>
       </section>
 
