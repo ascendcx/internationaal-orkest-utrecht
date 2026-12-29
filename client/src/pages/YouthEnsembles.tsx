@@ -6,6 +6,7 @@ import { CheckCircle, ArrowRight } from 'lucide-react';
 import { ENSEMBLES } from '@/lib/ensembles';
 import { useFormSubmit } from '@/hooks/useFormSubmit';
 import { Honeypot, FormError } from '@/components/FormParts';
+import { mediaUrl } from '@/lib/media';
 import { SHOW_SAFEGUARDING, SHOW_SISTEMA_NOTE, SAFEGUARDING_TEXT } from '@/lib/siteFlags';
 
 /** The ?city= value from a Locations link. An unknown value is ignored. */
@@ -57,22 +58,35 @@ export default function YouthEnsembles() {
       {/* Hero */}
       <section className="bg-[oklch(0.22_0.05_195)] py-14 md:py-12 md:min-h-[340px] md:flex md:items-center">
         <div className="container">
-          <span className="section-rule" />
-          <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
-            {t('Grow together through music', 'Groei samen door muziek')}
-          </h1>
-          <p className="text-sm font-light tracking-wide text-white/85 mb-4 first-letter:uppercase">
-            {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
-          </p>
-          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
-            {t('Nederland in Harmonie (The Netherlands in Harmony) brings children together to play and sing in free local music groups. No audition or previous experience is needed. Children make friends, share music and belong to something bigger than themselves.', 'Bij Nederland in Harmonie spelen en zingen kinderen samen in gratis lokale muziekgroepen. Een auditie of eerdere ervaring is niet nodig. Kinderen maken vrienden, delen muziek en horen bij iets groters dan zichzelf.')}
-          </p>
-          <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-8">
-            {t('We are preparing our first ensembles. Register your interest to hear about the options for your child\'s school and area.', 'We bereiden de eerste ensembles voor. Meld uw belangstelling om te horen wat er mogelijk is voor de school en omgeving van uw kind.')}
-          </p>
-          <a href="#register" onClick={goToForm} className="btn-gold">
-            {t('Register your interest', 'Meld uw belangstelling')}
-          </a>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 lg:gap-14 items-center">
+            <div>
+              <span className="section-rule" />
+              <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">
+                {t('Grow together through music', 'Groei samen door muziek')}
+              </h1>
+              <p className="text-sm font-light tracking-wide text-white/85 mb-4 first-letter:uppercase">
+                {t('in partnership with local choirs', 'in samenwerking met lokale koren')}
+              </p>
+              <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-4">
+                {t('Nederland in Harmonie (The Netherlands in Harmony) brings children together to play and sing in free local music groups. No audition or previous experience is needed. Children make friends, share music and belong to something bigger than themselves.', 'Bij Nederland in Harmonie spelen en zingen kinderen samen in gratis lokale muziekgroepen. Een auditie of eerdere ervaring is niet nodig. Kinderen maken vrienden, delen muziek en horen bij iets groters dan zichzelf.')}
+              </p>
+              <p className="text-white/85 text-lg max-w-xl md:max-w-2xl leading-relaxed mb-8">
+                {t('We are preparing our first ensembles. Register your interest to hear about the options for your child\'s school and area.', 'We bereiden de eerste ensembles voor. Meld uw belangstelling om te horen wat er mogelijk is voor de school en omgeving van uw kind.')}
+              </p>
+              <a href="#register" onClick={goToForm} className="btn-gold">
+                {t('Register your interest', 'Meld uw belangstelling')}
+              </a>
+            </div>
+            <img
+              src={mediaUrl('images/iou-harp-player.webp')}
+              alt={t('A young harpist smiles as she plays in a bright hall.', 'Een jonge harpiste lacht terwijl ze speelt in een lichte zaal.')}
+              width={1752}
+              height={2000}
+              loading="lazy"
+              style={{ objectPosition: '72% 38%' }}
+              className="rounded-xl w-full object-cover aspect-[4/3] lg:aspect-[4/5] max-h-[520px]"
+            />
+          </div>
         </div>
       </section>
 
